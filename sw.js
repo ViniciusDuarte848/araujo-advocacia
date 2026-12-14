@@ -1,5 +1,5 @@
 // sw.js — Service Worker Araujo Advocacia
-const CACHE_NAME = 'araujo-adv-v1';
+const CACHE_NAME = 'araujo-adv-v2';
 const URLS_TO_CACHE = [
   '/araujo-advocacia/',
   '/araujo-advocacia/index.html',
@@ -26,14 +26,14 @@ self.addEventListener('activate', event => {
 
 // ── Fetch: serve do cache quando offline ──
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+  if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) return;
   event.respondWith(
     fetch(event.request)
       .then(response => {
         // Atualizar cache com resposta mais recente
-        if (response && response.status === 200) {
+        if (response && response.status === 200 && response.type === 'basic') {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone)).catch(() => {});
         }
         return response;
       })

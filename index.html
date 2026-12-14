@@ -473,6 +473,119 @@ tbody tr:hover td{background:var(--pink-light);}
 }
 .vencido-actions .btn { flex: 1; min-width: 100px; justify-content: center; font-size: 12px; }
 
+/* ===== DOCUMENTOS ===== */
+.doc-card{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);gap:12px;}
+.doc-card:last-child{border-bottom:none;}
+.doc-card-icon{font-size:22px;flex-shrink:0;}
+.doc-card-info{flex:1;}
+.doc-card-title{font-size:14px;font-weight:600;color:var(--gray-800);}
+.doc-card-sub{font-size:12px;color:var(--gray-500);margin-top:2px;}
+.doc-card-actions{display:flex;gap:6px;flex-shrink:0;}
+#editor-doc-content:focus{box-shadow:0 0 0 2px var(--pink-mid);}
+/* ===== ABAS CASO/CLIENTE ===== */
+.tab-btn{padding:8px 16px;font-size:13px;font-weight:600;border:none;background:none;cursor:pointer;color:var(--gray-400);border-bottom:2px solid transparent;margin-bottom:-2px;}
+.tab-btn.active{color:var(--pink-dark);border-bottom-color:var(--pink-dark);}
+.tab-bar{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:16px;}
+
+/* ===== ESTILO DOS DOCUMENTOS IMPRESSOS ===== */
+#editor-doc-content {
+  font-family: 'Times New Roman', Times, serif !important;
+  font-size: 12pt;
+  line-height: 1.8;
+  color: #000;
+  text-align: justify;
+}
+#editor-doc-content h1, #editor-doc-content h2 {
+  font-family: 'Times New Roman', Times, serif;
+  text-align: center;
+  font-size: 13pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 20px 0;
+}
+#editor-doc-content p {
+  margin-bottom: 12px;
+  text-indent: 2cm;
+}
+#editor-doc-content p:first-of-type { text-indent: 0; }
+#editor-doc-content strong { font-weight: bold; }
+#editor-doc-content em { font-style: italic; }
+
+
+/* ===== PAINEL NOTÍCIAS JURÍDICAS ===== */
+/* ===== NOTÍCIAS — CARROSSEL ===== */
+.noticias-ticker-wrap {
+  overflow: hidden;
+  position: relative;
+  background: var(--pink-light);
+  border-radius: 10px;
+  padding: 0;
+}
+.noticias-cards {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+  scrollbar-width: none;
+}
+.noticias-cards::-webkit-scrollbar { display: none; }
+.noticia-card {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+  text-decoration: none;
+  display: block;
+  transition: transform .15s, box-shadow .15s;
+  cursor: pointer;
+}
+.noticia-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.noticia-card-img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink-mid));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+.noticia-card-body { padding: 10px 12px; }
+.noticia-card-fonte { font-size: 10px; font-weight: 700; color: var(--pink-dark); text-transform: uppercase; margin-bottom: 4px; }
+.noticia-card-titulo { font-size: 12px; font-weight: 600; color: var(--gray-800); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.noticia-nav { display: flex; justify-content: center; gap: 6px; padding: 8px 0 4px; }
+.noticia-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink-mid); cursor: pointer; transition: background .2s; }
+.noticia-dot.active { background: var(--pink-dark); }
+
+
+/* ===== MODAL AJUDA ===== */
+.ajuda-secao { margin-bottom: 20px; }
+.ajuda-secao-title { font-size: 13px; font-weight: 700; color: var(--pink-dark); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.ajuda-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ajuda-item:last-child { border-bottom: none; }
+.ajuda-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.ajuda-info-title { font-size: 13px; font-weight: 600; color: var(--gray-800); }
+.ajuda-info-desc { font-size: 12px; color: var(--gray-500); margin-top: 2px; line-height: 1.5; }
+.ajuda-badge { display: inline-block; background: var(--pink-light); color: var(--pink-dark); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: 6px; }
+
+
+/* ===== TELA CRIAR SENHA (convite) ===== */
+#screen-criar-senha {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #fdf2f4 0%, #fff 100%);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+#screen-criar-senha.active { display: flex; }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
@@ -1349,7 +1462,43 @@ if ('serviceWorker' in navigator) {
 const SUPABASE_URL = 'https://znqsnzkmncexhlwyuqpp.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_FBqcLGKMjofL54yTHjgNyw_BcmP00jw';
 const { createClient } = supabase;
-const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Detectar convite ANTES de criar o cliente
+const _hashParams = new URLSearchParams(window.location.hash.replace('#','?'));
+const _tipoHash = _hashParams.get('type');
+const _tokenHash = _hashParams.get('access_token');
+const _ehFluxoConvite = (_tipoHash === 'invite' || _tipoHash === 'recovery') && _tokenHash;
+
+// Criar cliente — se for convite, não detectar sessão automaticamente
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    detectSessionInUrl: !_ehFluxoConvite,
+    persistSession: !_ehFluxoConvite ? true : false,
+  }
+});
+
+// Se for convite, mostrar tela de senha imediatamente
+if (_ehFluxoConvite) {
+  // Fazer login temporário com o token para poder trocar a senha
+  sb.auth.setSession({
+    access_token: _tokenHash,
+    refresh_token: _hashParams.get('refresh_token') || ''
+  });
+  document.addEventListener('DOMContentLoaded', function() {
+    const tela = document.getElementById('screen-criar-senha');
+    const auth = document.getElementById('auth-screen');
+    const app = document.getElementById('app');
+    if (tela) tela.classList.add('active');
+    if (auth) auth.style.display = 'none';
+    if (app) app.style.display = 'none';
+    // Logo
+    if (typeof _LOGO_SISTEMA !== 'undefined') {
+      const logoEl = document.getElementById('logo-criar-senha');
+      if (logoEl) logoEl.src = _LOGO_SISTEMA;
+    }
+    // Limpar URL
+    history.replaceState(null, '', window.location.pathname);
+  });
+}
 
 let authMode = 'login';
 let currentUser = null;
@@ -3306,40 +3455,18 @@ document.getElementById('convite-tipo')?.addEventListener('change', function() {
 // ============================================================
 // DETECTAR CONVITE — mostrar tela de criar senha
 // ============================================================
-// Detectar convite ANTES do Supabase processar o hash
-(function detectarConvite() {
-  const hash = window.location.hash;
-  if (!hash) return;
-  const params = new URLSearchParams(hash.replace('#', '?'));
-  const tipo = params.get('type');
-  if (tipo === 'invite' || tipo === 'recovery') {
-    // Marcar que é um fluxo de convite
-    window._ehConvite = true;
-    window._tipoConvite = tipo;
-  }
-})();
 
-// Sobrescrever o onAuthStateChange para capturar o login do convite
-sb.auth.onAuthStateChange(async (event, session) => {
-  if (window._ehConvite && session && (event === 'SIGNED_IN' || event === 'USER_UPDATED')) {
-    // É um convite — mostrar tela de criar senha em vez de entrar no sistema
-    window._ehConvite = false;
-    const tela = document.getElementById('screen-criar-senha');
-    if (tela) {
-      const logoEl = document.getElementById('logo-criar-senha');
-      if (logoEl && typeof _LOGO_SISTEMA !== 'undefined') logoEl.src = _LOGO_SISTEMA;
-      tela.classList.add('active');
-    }
-    // Esconder tela de login e o app principal
-    const authScreen = document.getElementById('auth-screen');
-    const appScreen = document.getElementById('app');
-    if (authScreen) authScreen.style.display = 'none';
-    if (appScreen) appScreen.style.display = 'none';
-    // Limpar o hash da URL
-    history.replaceState(null, '', window.location.pathname);
-    return;
-  }
-});
+
+// handler de convite removido — tratado no createClient
+
+
+// Aviso após criar a senha pelo convite
+if (sessionStorage.getItem('senha_criada')) {
+  sessionStorage.removeItem('senha_criada');
+  window.addEventListener('load', function () {
+    setTimeout(function () { toast('✅ Senha criada! Entre com seu e-mail e senha.'); }, 500);
+  });
+}
 
 async function definirSenha() {
   const senha = document.getElementById('nova-senha').value;
@@ -3369,9 +3496,10 @@ async function definirSenha() {
   }
 
   // Senha definida — limpar URL e entrar no sistema
-  window.location.hash = '';
-  document.getElementById('screen-criar-senha').classList.remove('active');
-  toast('✅ Senha criada com sucesso! Bem-vindo(a) ao sistema.');
+  // Senha definida: encerrar a sessão temporária do convite e voltar ao login
+  sessionStorage.setItem('senha_criada', '1');
+  try { await sb.auth.signOut(); } catch (e) {}
+  window.location.replace(window.location.pathname);
 }
 
 // ---- WHATSAPP ----
@@ -4058,118 +4186,6 @@ async function gerarRelatorioPDF() {
   .footer { margin-top:32px; padding-top:12px; border-top:1px solid #F3F4F6; font-size:10px; color:#D1D5DB; text-align:center; }
   @media print { body { padding:16px; } }
 
-/* ===== DOCUMENTOS ===== */
-.doc-card{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);gap:12px;}
-.doc-card:last-child{border-bottom:none;}
-.doc-card-icon{font-size:22px;flex-shrink:0;}
-.doc-card-info{flex:1;}
-.doc-card-title{font-size:14px;font-weight:600;color:var(--gray-800);}
-.doc-card-sub{font-size:12px;color:var(--gray-500);margin-top:2px;}
-.doc-card-actions{display:flex;gap:6px;flex-shrink:0;}
-#editor-doc-content:focus{box-shadow:0 0 0 2px var(--pink-mid);}
-/* ===== ABAS CASO/CLIENTE ===== */
-.tab-btn{padding:8px 16px;font-size:13px;font-weight:600;border:none;background:none;cursor:pointer;color:var(--gray-400);border-bottom:2px solid transparent;margin-bottom:-2px;}
-.tab-btn.active{color:var(--pink-dark);border-bottom-color:var(--pink-dark);}
-.tab-bar{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:16px;}
-
-/* ===== ESTILO DOS DOCUMENTOS IMPRESSOS ===== */
-#editor-doc-content {
-  font-family: 'Times New Roman', Times, serif !important;
-  font-size: 12pt;
-  line-height: 1.8;
-  color: #000;
-  text-align: justify;
-}
-#editor-doc-content h1, #editor-doc-content h2 {
-  font-family: 'Times New Roman', Times, serif;
-  text-align: center;
-  font-size: 13pt;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin: 0 0 20px 0;
-}
-#editor-doc-content p {
-  margin-bottom: 12px;
-  text-indent: 2cm;
-}
-#editor-doc-content p:first-of-type { text-indent: 0; }
-#editor-doc-content strong { font-weight: bold; }
-#editor-doc-content em { font-style: italic; }
-
-
-/* ===== PAINEL NOTÍCIAS JURÍDICAS ===== */
-/* ===== NOTÍCIAS — CARROSSEL ===== */
-.noticias-ticker-wrap {
-  overflow: hidden;
-  position: relative;
-  background: var(--pink-light);
-  border-radius: 10px;
-  padding: 0;
-}
-.noticias-cards {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding: 12px;
-  scrollbar-width: none;
-}
-.noticias-cards::-webkit-scrollbar { display: none; }
-.noticia-card {
-  flex: 0 0 220px;
-  scroll-snap-align: start;
-  background: var(--white);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,.07);
-  text-decoration: none;
-  display: block;
-  transition: transform .15s, box-shadow .15s;
-  cursor: pointer;
-}
-.noticia-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
-.noticia-card-img {
-  width: 100%;
-  height: 100px;
-  object-fit: cover;
-  background: linear-gradient(135deg, var(--pink-light), var(--pink-mid));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-}
-.noticia-card-body { padding: 10px 12px; }
-.noticia-card-fonte { font-size: 10px; font-weight: 700; color: var(--pink-dark); text-transform: uppercase; margin-bottom: 4px; }
-.noticia-card-titulo { font-size: 12px; font-weight: 600; color: var(--gray-800); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.noticia-nav { display: flex; justify-content: center; gap: 6px; padding: 8px 0 4px; }
-.noticia-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink-mid); cursor: pointer; transition: background .2s; }
-.noticia-dot.active { background: var(--pink-dark); }
-
-
-/* ===== MODAL AJUDA ===== */
-.ajuda-secao { margin-bottom: 20px; }
-.ajuda-secao-title { font-size: 13px; font-weight: 700; color: var(--pink-dark); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
-.ajuda-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
-.ajuda-item:last-child { border-bottom: none; }
-.ajuda-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-.ajuda-info-title { font-size: 13px; font-weight: 600; color: var(--gray-800); }
-.ajuda-info-desc { font-size: 12px; color: var(--gray-500); margin-top: 2px; line-height: 1.5; }
-.ajuda-badge { display: inline-block; background: var(--pink-light); color: var(--pink-dark); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: 6px; }
-
-
-/* ===== TELA CRIAR SENHA (convite) ===== */
-#screen-criar-senha {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(135deg, #fdf2f4 0%, #fff 100%);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-}
-#screen-criar-senha.active { display: flex; }
 </style>
 </head>
 <body>
@@ -4215,143 +4231,6 @@ ${items.length === 0 ? '<p style="color:#9CA3AF;font-size:13px;">Nenhum lançame
 </table>`}` : ''}
 
 <div class="footer">Araujo Advocacia — Documento gerado automaticamente pelo sistema interno</div>
-
-<!-- MODAL AUDITORIA -->
-<div class="modal-backdrop" id="modal-auditoria">
-  <div class="modal" style="max-width:700px;max-height:90vh;overflow-y:auto;">
-    <div class="modal-header">
-      <span class="modal-title">🔍 Auditoria do Sistema</span>
-      <button class="modal-close" onclick="closeModal('modal-auditoria')">✕</button>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-      <select id="audit-filtro-tabela" onchange="loadAuditoria(this.value, document.getElementById('audit-filtro-acao').value)"
-        style="padding:6px 10px;border:1px solid var(--border-md);border-radius:8px;font-size:12px;background:var(--white);">
-        <option value="">Todas as áreas</option>
-        <option value="financeiro">💰 Financeiro</option>
-        <option value="agenda">📅 Agenda</option>
-        <option value="clientes">👤 Clientes</option>
-        <option value="casos">⚖️ Casos</option>
-        <option value="documentos">📄 Documentos</option>
-      </select>
-      <select id="audit-filtro-acao" onchange="loadAuditoria(document.getElementById('audit-filtro-tabela').value, this.value)"
-        style="padding:6px 10px;border:1px solid var(--border-md);border-radius:8px;font-size:12px;background:var(--white);">
-        <option value="">Todas as ações</option>
-        <option value="criar">✅ Criou</option>
-        <option value="editar">✏️ Editou</option>
-        <option value="excluir">🗑️ Excluiu</option>
-        <option value="receber">💰 Recebeu</option>
-        <option value="concluir">✅ Concluiu</option>
-        <option value="reagendar">🔄 Reagendou</option>
-      </select>
-      <button class="btn btn-ghost btn-sm" onclick="loadAuditoria('','')">🔄 Atualizar</button>
-    </div>
-    <div class="card" style="margin:0;padding:0;max-height:60vh;overflow-y:auto;">
-      <div id="auditoria-list"><div class="loading">carregando...</div></div>
-    </div>
-  </div>
-</div>
-
-
-<!-- MODAL AUDITORIA -->
-
-
-<!-- MODAL VENCIDOS FINANCEIRO -->
-<div class="modal-backdrop" id="modal-vencidos-fin">
-  <div class="modal" style="max-width:460px;">
-    <div class="modal-header">
-      <span class="modal-title">🚨 Pagamentos em atraso</span>
-      <button class="modal-close" onclick="closeModal('modal-vencidos-fin')">✕</button>
-    </div>
-    <div style="padding:0.5rem 0 0;">
-      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px;">Lançamentos vencidos e não recebidos:</p>
-      <div id="vencidos-fin-list" style="max-height:55vh;overflow-y:auto;"></div>
-    </div>
-    <div class="modal-footer" style="margin-top:8px;gap:8px;">
-      <button class="btn btn-ghost" onclick="snoozeVencidosFin()">Lembrar amanhã</button>
-      <button class="btn btn-pink" onclick="closeModal('modal-vencidos-fin');showPage('financeiro',null)">Ver financeiro →</button>
-    </div>
-  </div>
-</div>
-
-
-<!-- MODAL AJUDA -->
-<div class="modal-backdrop" id="modal-ajuda">
-  <div class="modal" style="max-width:580px;max-height:90vh;overflow-y:auto;">
-    <div class="modal-header">
-      <span class="modal-title">❓ Central de Ajuda</span>
-      <button class="modal-close" onclick="closeModal('modal-ajuda')">✕</button>
-    </div>
-    <div style="padding:4px 0 8px;">
-
-      <div class="ajuda-secao">
-        <div class="ajuda-secao-title">📋 Clientes</div>
-        <div class="ajuda-item"><span class="ajuda-icon">➕</span><div><div class="ajuda-info-title">Cadastrar cliente</div><div class="ajuda-info-desc">Vá em <strong>Clientes → Novo cliente</strong>. Preencha nome, CPF/CNPJ, telefone e e-mail. Na aba "Casos e Financeiro" você vê o histórico completo do cliente.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">✏️</span><div><div class="ajuda-info-title">Editar cliente</div><div class="ajuda-info-desc">Clique no ícone de lápis na linha do cliente. Todos os dados podem ser alterados, incluindo endereço e observações.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">🗑️</span><div><div class="ajuda-info-title">Excluir cliente</div><div class="ajuda-info-desc">Só é possível excluir clientes sem casos ou lançamentos vinculados. Remova primeiro os vínculos pelo Supabase se necessário.</div></div></div>
-      </div>
-
-      <div class="ajuda-secao">
-        <div class="ajuda-secao-title">⚖️ Casos</div>
-        <div class="ajuda-item"><span class="ajuda-icon">📄</span><div><div class="ajuda-info-title">Abas do caso</div><div class="ajuda-info-desc">Cada caso tem 3 abas: <strong>Dados</strong> (informações do processo), <strong>Documentos</strong> (contratos e procurações) e <strong>Financeiro</strong> (honorários vinculados).</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">🔗</span><div><div class="ajuda-info-title">Vincular lançamento ao caso</div><div class="ajuda-info-desc">Na aba Financeiro do caso, clique em "+ Lançamento". O novo lançamento já ficará vinculado automaticamente.</div></div></div>
-      </div>
-
-      <div class="ajuda-secao">
-        <div class="ajuda-secao-title">📅 Agenda</div>
-        <div class="ajuda-item"><span class="ajuda-icon">✅</span><div><div class="ajuda-info-title">Resolver compromisso vencido</div><div class="ajuda-info-desc">Compromissos passados mostram um botão ✓ verde. Clique para marcar como <strong>Concluído</strong> ou <strong>Reagendar</strong> para uma nova data.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">📜</span><div><div class="ajuda-info-title">Ver histórico</div><div class="ajuda-info-desc">Clique em <strong>Histórico</strong> no topo da agenda para ver todos os compromissos concluídos e reagendados.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">🔔</span><div><div class="ajuda-info-title">Notificações antecipadas</div><div class="ajuda-info-desc">O sistema avisa automaticamente 3 dias antes de audiências e vencimentos financeiros. Permita notificações no celular para receber mesmo com o app fechado.</div></div></div>
-      </div>
-
-      <div class="ajuda-secao">
-        <div class="ajuda-secao-title">💰 Financeiro</div>
-        <div class="ajuda-item"><span class="ajuda-icon">💳</span><div><div class="ajuda-info-title">Parcelamento com entrada</div><div class="ajuda-info-desc">No novo lançamento, informe o <strong>Valor total</strong>, selecione <strong>Parcelado</strong>, nº de parcelas e se tem entrada. As datas de cada parcela são editáveis antes de salvar.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">✅</span><div><div class="ajuda-info-title">Marcar como recebido</div><div class="ajuda-info-desc">Clique no ícone ✓ na linha do lançamento. Clique novamente para voltar a pendente.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">💬</span><div><div class="ajuda-info-title">Avisar cliente por WhatsApp</div><div class="ajuda-info-desc">Lançamentos vencidos mostram botão WhatsApp com mensagem de cobrança pronta. Para funcionar, o cliente precisa ter telefone cadastrado.</div></div></div>
-      </div>
-
-      <div class="ajuda-secao">
-        <div class="ajuda-secao-title">📄 Documentos</div>
-        <div class="ajuda-item"><span class="ajuda-icon">📋</span><div><div class="ajuda-info-title">Gerar documento</div><div class="ajuda-info-desc">Vá em <strong>Documentos → Novo documento</strong>. Escolha o tipo, vincule a um caso e clique em <strong>Preencher dados</strong> para preencher automaticamente com os dados do cliente.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">🖼️</span><div><div class="ajuda-info-title">Inserir logo</div><div class="ajuda-info-desc">Clique no botão <strong>🖼️ Logo</strong> na barra do editor para inserir/remover a logo da Araujo Advocacia no documento.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">🖨️</span><div><div class="ajuda-info-title">Imprimir sem cabeçalho</div><div class="ajuda-info-desc">Clique em <strong>🖨️ Imprimir</strong>. No diálogo de impressão do Chrome, desmarque "Cabeçalhos e rodapés" se ainda aparecer data/URL.</div></div></div>
-      </div>
-
-      <div class="ajuda-secao">
-        <div class="ajuda-secao-title">🔒 Acesso e segurança</div>
-        <div class="ajuda-item"><span class="ajuda-icon">👤</span><div><div class="ajuda-info-title">Adicionar novo usuário</div><div class="ajuda-info-desc">O sistema é de acesso restrito. Para convidar alguém, acesse <strong>Supabase → Authentication → Users → Invite user</strong> e informe o e-mail da pessoa.</div></div></div>
-        <div class="ajuda-item"><span class="ajuda-icon">🔍</span><div><div class="ajuda-info-title">Auditoria</div><div class="ajuda-info-desc">Clique em <strong>Auditoria</strong> no menu para ver o histórico de todas as ações realizadas no sistema — quem fez, o quê e quando.</div></div></div>
-      </div>
-
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" onclick="closeModal('modal-ajuda')">Fechar</button>
-      <a href="https://wa.me/5527999999999" target="_blank" class="btn btn-pink">💬 Falar com suporte</a>
-    </div>
-  </div>
-</div>
-
-
-<!-- TELA CRIAR SENHA (convite) -->
-<div id="screen-criar-senha">
-  <div style="background:#fff;border-radius:20px;padding:40px;max-width:420px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.12);text-align:center;">
-    <img src="" id="logo-criar-senha" style="height:80px;margin-bottom:16px;" onerror="this.style.display='none'">
-    <div style="font-size:22px;font-weight:700;color:var(--gray-800);margin-bottom:6px;">Criar sua senha</div>
-    <div style="font-size:13px;color:var(--gray-500);margin-bottom:24px;">Bem-vindo(a)! Defina sua senha para acessar o sistema.</div>
-    <div class="form-group" style="text-align:left;margin-bottom:16px;">
-      <label>Nova senha</label>
-      <input type="password" id="nova-senha" placeholder="Mínimo 8 caracteres" style="width:100%;">
-    </div>
-    <div class="form-group" style="text-align:left;margin-bottom:24px;">
-      <label>Confirmar senha</label>
-      <input type="password" id="confirmar-senha" placeholder="Digite a senha novamente" style="width:100%;">
-    </div>
-    <div id="msg-criar-senha" style="font-size:13px;margin-bottom:12px;min-height:20px;"></div>
-    <button class="btn btn-pink" onclick="definirSenha()" style="width:100%;justify-content:center;font-size:15px;padding:12px;">
-      Entrar no sistema →
-    </button>
-  </div>
-</div>
 
 </body></html>`;
 
@@ -4896,6 +4775,139 @@ async function renderGraficoReceita() {
         Gerar PDF
       </button>
     </div>
+  </div>
+</div>
+
+<!-- MODAL AUDITORIA -->
+<div class="modal-backdrop" id="modal-auditoria">
+  <div class="modal" style="max-width:700px;max-height:90vh;overflow-y:auto;">
+    <div class="modal-header">
+      <span class="modal-title">🔍 Auditoria do Sistema</span>
+      <button class="modal-close" onclick="closeModal('modal-auditoria')">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <select id="audit-filtro-tabela" onchange="loadAuditoria(this.value, document.getElementById('audit-filtro-acao').value)"
+        style="padding:6px 10px;border:1px solid var(--border-md);border-radius:8px;font-size:12px;background:var(--white);">
+        <option value="">Todas as áreas</option>
+        <option value="financeiro">💰 Financeiro</option>
+        <option value="agenda">📅 Agenda</option>
+        <option value="clientes">👤 Clientes</option>
+        <option value="casos">⚖️ Casos</option>
+        <option value="documentos">📄 Documentos</option>
+      </select>
+      <select id="audit-filtro-acao" onchange="loadAuditoria(document.getElementById('audit-filtro-tabela').value, this.value)"
+        style="padding:6px 10px;border:1px solid var(--border-md);border-radius:8px;font-size:12px;background:var(--white);">
+        <option value="">Todas as ações</option>
+        <option value="criar">✅ Criou</option>
+        <option value="editar">✏️ Editou</option>
+        <option value="excluir">🗑️ Excluiu</option>
+        <option value="receber">💰 Recebeu</option>
+        <option value="concluir">✅ Concluiu</option>
+        <option value="reagendar">🔄 Reagendou</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" onclick="loadAuditoria('','')">🔄 Atualizar</button>
+    </div>
+    <div class="card" style="margin:0;padding:0;max-height:60vh;overflow-y:auto;">
+      <div id="auditoria-list"><div class="loading">carregando...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AUDITORIA -->
+
+<!-- MODAL VENCIDOS FINANCEIRO -->
+<div class="modal-backdrop" id="modal-vencidos-fin">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-header">
+      <span class="modal-title">🚨 Pagamentos em atraso</span>
+      <button class="modal-close" onclick="closeModal('modal-vencidos-fin')">✕</button>
+    </div>
+    <div style="padding:0.5rem 0 0;">
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px;">Lançamentos vencidos e não recebidos:</p>
+      <div id="vencidos-fin-list" style="max-height:55vh;overflow-y:auto;"></div>
+    </div>
+    <div class="modal-footer" style="margin-top:8px;gap:8px;">
+      <button class="btn btn-ghost" onclick="snoozeVencidosFin()">Lembrar amanhã</button>
+      <button class="btn btn-pink" onclick="closeModal('modal-vencidos-fin');showPage('financeiro',null)">Ver financeiro →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AJUDA -->
+<div class="modal-backdrop" id="modal-ajuda">
+  <div class="modal" style="max-width:580px;max-height:90vh;overflow-y:auto;">
+    <div class="modal-header">
+      <span class="modal-title">❓ Central de Ajuda</span>
+      <button class="modal-close" onclick="closeModal('modal-ajuda')">✕</button>
+    </div>
+    <div style="padding:4px 0 8px;">
+
+      <div class="ajuda-secao">
+        <div class="ajuda-secao-title">📋 Clientes</div>
+        <div class="ajuda-item"><span class="ajuda-icon">➕</span><div><div class="ajuda-info-title">Cadastrar cliente</div><div class="ajuda-info-desc">Vá em <strong>Clientes → Novo cliente</strong>. Preencha nome, CPF/CNPJ, telefone e e-mail. Na aba "Casos e Financeiro" você vê o histórico completo do cliente.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">✏️</span><div><div class="ajuda-info-title">Editar cliente</div><div class="ajuda-info-desc">Clique no ícone de lápis na linha do cliente. Todos os dados podem ser alterados, incluindo endereço e observações.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">🗑️</span><div><div class="ajuda-info-title">Excluir cliente</div><div class="ajuda-info-desc">Só é possível excluir clientes sem casos ou lançamentos vinculados. Remova primeiro os vínculos pelo Supabase se necessário.</div></div></div>
+      </div>
+
+      <div class="ajuda-secao">
+        <div class="ajuda-secao-title">⚖️ Casos</div>
+        <div class="ajuda-item"><span class="ajuda-icon">📄</span><div><div class="ajuda-info-title">Abas do caso</div><div class="ajuda-info-desc">Cada caso tem 3 abas: <strong>Dados</strong> (informações do processo), <strong>Documentos</strong> (contratos e procurações) e <strong>Financeiro</strong> (honorários vinculados).</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">🔗</span><div><div class="ajuda-info-title">Vincular lançamento ao caso</div><div class="ajuda-info-desc">Na aba Financeiro do caso, clique em "+ Lançamento". O novo lançamento já ficará vinculado automaticamente.</div></div></div>
+      </div>
+
+      <div class="ajuda-secao">
+        <div class="ajuda-secao-title">📅 Agenda</div>
+        <div class="ajuda-item"><span class="ajuda-icon">✅</span><div><div class="ajuda-info-title">Resolver compromisso vencido</div><div class="ajuda-info-desc">Compromissos passados mostram um botão ✓ verde. Clique para marcar como <strong>Concluído</strong> ou <strong>Reagendar</strong> para uma nova data.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">📜</span><div><div class="ajuda-info-title">Ver histórico</div><div class="ajuda-info-desc">Clique em <strong>Histórico</strong> no topo da agenda para ver todos os compromissos concluídos e reagendados.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">🔔</span><div><div class="ajuda-info-title">Notificações antecipadas</div><div class="ajuda-info-desc">O sistema avisa automaticamente 3 dias antes de audiências e vencimentos financeiros. Permita notificações no celular para receber mesmo com o app fechado.</div></div></div>
+      </div>
+
+      <div class="ajuda-secao">
+        <div class="ajuda-secao-title">💰 Financeiro</div>
+        <div class="ajuda-item"><span class="ajuda-icon">💳</span><div><div class="ajuda-info-title">Parcelamento com entrada</div><div class="ajuda-info-desc">No novo lançamento, informe o <strong>Valor total</strong>, selecione <strong>Parcelado</strong>, nº de parcelas e se tem entrada. As datas de cada parcela são editáveis antes de salvar.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">✅</span><div><div class="ajuda-info-title">Marcar como recebido</div><div class="ajuda-info-desc">Clique no ícone ✓ na linha do lançamento. Clique novamente para voltar a pendente.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">💬</span><div><div class="ajuda-info-title">Avisar cliente por WhatsApp</div><div class="ajuda-info-desc">Lançamentos vencidos mostram botão WhatsApp com mensagem de cobrança pronta. Para funcionar, o cliente precisa ter telefone cadastrado.</div></div></div>
+      </div>
+
+      <div class="ajuda-secao">
+        <div class="ajuda-secao-title">📄 Documentos</div>
+        <div class="ajuda-item"><span class="ajuda-icon">📋</span><div><div class="ajuda-info-title">Gerar documento</div><div class="ajuda-info-desc">Vá em <strong>Documentos → Novo documento</strong>. Escolha o tipo, vincule a um caso e clique em <strong>Preencher dados</strong> para preencher automaticamente com os dados do cliente.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">🖼️</span><div><div class="ajuda-info-title">Inserir logo</div><div class="ajuda-info-desc">Clique no botão <strong>🖼️ Logo</strong> na barra do editor para inserir/remover a logo da Araujo Advocacia no documento.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">🖨️</span><div><div class="ajuda-info-title">Imprimir sem cabeçalho</div><div class="ajuda-info-desc">Clique em <strong>🖨️ Imprimir</strong>. No diálogo de impressão do Chrome, desmarque "Cabeçalhos e rodapés" se ainda aparecer data/URL.</div></div></div>
+      </div>
+
+      <div class="ajuda-secao">
+        <div class="ajuda-secao-title">🔒 Acesso e segurança</div>
+        <div class="ajuda-item"><span class="ajuda-icon">👤</span><div><div class="ajuda-info-title">Adicionar novo usuário</div><div class="ajuda-info-desc">O sistema é de acesso restrito. Para convidar alguém, acesse <strong>Supabase → Authentication → Users → Invite user</strong> e informe o e-mail da pessoa.</div></div></div>
+        <div class="ajuda-item"><span class="ajuda-icon">🔍</span><div><div class="ajuda-info-title">Auditoria</div><div class="ajuda-info-desc">Clique em <strong>Auditoria</strong> no menu para ver o histórico de todas as ações realizadas no sistema — quem fez, o quê e quando.</div></div></div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-ajuda')">Fechar</button>
+      <a href="https://wa.me/5527999999999" target="_blank" class="btn btn-pink">💬 Falar com suporte</a>
+    </div>
+  </div>
+</div>
+
+<!-- TELA CRIAR SENHA (convite) -->
+<div id="screen-criar-senha">
+  <div style="background:#fff;border-radius:20px;padding:40px;max-width:420px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,.12);text-align:center;">
+    <img src="" id="logo-criar-senha" style="height:80px;margin-bottom:16px;" onerror="this.style.display='none'">
+    <div style="font-size:22px;font-weight:700;color:var(--gray-800);margin-bottom:6px;">Criar sua senha</div>
+    <div style="font-size:13px;color:var(--gray-500);margin-bottom:24px;">Bem-vindo(a)! Defina sua senha para acessar o sistema.</div>
+    <div class="form-group" style="text-align:left;margin-bottom:16px;">
+      <label>Nova senha</label>
+      <input type="password" id="nova-senha" placeholder="Mínimo 8 caracteres" style="width:100%;">
+    </div>
+    <div class="form-group" style="text-align:left;margin-bottom:24px;">
+      <label>Confirmar senha</label>
+      <input type="password" id="confirmar-senha" placeholder="Digite a senha novamente" style="width:100%;">
+    </div>
+    <div id="msg-criar-senha" style="font-size:13px;margin-bottom:12px;min-height:20px;"></div>
+    <button class="btn btn-pink" onclick="definirSenha()" style="width:100%;justify-content:center;font-size:15px;padding:12px;">
+      Entrar no sistema →
+    </button>
   </div>
 </div>
 
